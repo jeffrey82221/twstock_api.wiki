@@ -111,3 +111,16 @@ ngrok http 8000
 MCP伺服器 URL: https://<forwarding id>.ngrok-free.app/mcp
 進階-驗證: API 金鑰 - <session ID>
 
+## 設定 DB user for MCP
+
+```sql
+CREATE ROLE mcp_reader LOGIN PASSWORD '<請改成強密碼>';
+
+GRANT CONNECT ON DATABASE app_db TO mcp_reader;
+GRANT USAGE ON SCHEMA public TO mcp_reader;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO mcp_reader;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT SELECT ON TABLES TO mcp_reader;
+```
+

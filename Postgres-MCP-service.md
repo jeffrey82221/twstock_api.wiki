@@ -151,5 +151,29 @@ GRANT SELECT ON ALL TABLES IN SCHEMA cron TO mcp_reader;
 
 ALTER DEFAULT PRIVILEGES IN SCHEMA cron
 GRANT SELECT ON TABLES TO mcp_reader;
+
+
+
+-- 以 postgres/admin 身份執行
+CREATE VIEW public.job_run_details
+  WITH (security_barrier = false)
+AS
+SELECT * FROM cron.job_run_details;
+
+ALTER VIEW public.job_run_details OWNER TO postgres;
+
+GRANT SELECT ON public.job_run_details TO mcp_reader;
+
+
+
+-- 以 postgres/admin 身份執行
+CREATE VIEW public.job
+  WITH (security_barrier = false)
+AS
+SELECT * FROM cron.job;
+
+ALTER VIEW public.job OWNER TO postgres;
+
+GRANT SELECT ON public.job TO mcp_reader;
 ```
 

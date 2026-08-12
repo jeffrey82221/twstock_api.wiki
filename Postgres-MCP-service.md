@@ -44,42 +44,7 @@ def list_tables(schema: str = "public") -> list[dict[str, Any]]:
         cur.execute(sql, (schema,))
         return cur.fetchall()
 
-
-@mcp.tool
-def describe_table(table_name: str, schema: str = "public") -> list[dict[str, Any]]:
-    """取得資料表欄位、型別與 nullable 資訊。"""
-    sql = """
-        SELECT
-            column_name,
-            data_type,
-            is_nullable,
-            column_default
-        FROM information_schema.columns
-        WHERE table_schema = %s
-          AND table_name = %s
-        ORDER BY ordinal_position
-    """
-    with connect() as conn, conn.cursor() as cur:
-        cur.execute(sql, (schema, table_name))
-        return cur.fetchall()
-
-
-@mcp.tool
-def select(sql: str) -> list[dict[str, Any]]:
-    """執行唯讀 SELECT 或 WITH 查詢，最多回傳 1,000 筆。"""
-    normalized = sql.lstrip().lower()
-
-    if not (normalized.startswith("select") or normalized.startswith("with")):
-        raise ValueError("Only SELECT or WITH queries are allowed.")
-
-    if ";" in sql.rstrip().rstrip(";"):
-        raise ValueError("Only one SQL statement is allowed.")
-
-    wrapped_sql = f"SELECT * FROM ({sql.rstrip(';')}) AS mcp_query LIMIT 1000"
-
-    with connect() as conn, conn.cursor() as cur:
-        cur.execute(wrapped_sql)
-        return cur.fetchall()
+...
 
 
 if __name__ == "__main__":
@@ -123,14 +88,11 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO mcp_reader;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
 GRANT SELECT ON TABLES TO mcp_reader;
 
-
 GRANT USAGE ON SCHEMA pop TO mcp_reader;
 GRANT SELECT ON ALL TABLES IN SCHEMA pop TO mcp_reader;
 
 ALTER DEFAULT PRIVILEGES IN SCHEMA pop
 GRANT SELECT ON TABLES TO mcp_reader;
-
-
 
 GRANT USAGE ON SCHEMA poc TO mcp_reader;
 GRANT SELECT ON ALL TABLES IN SCHEMA poc TO mcp_reader;
@@ -145,14 +107,17 @@ GRANT SELECT ON ALL TABLES IN SCHEMA pop TO mcp_reader;
 ALTER DEFAULT PRIVILEGES IN SCHEMA pop
 GRANT SELECT ON TABLES TO mcp_reader;
 
+REVOKE USAGE ON SCHEMA cron FROM mcp_reader;
 
-GRANT USAGE ON SCHEMA cron TO mcp_reader;
-GRANT SELECT ON ALL TABLES IN SCHEMA cron TO mcp_reader;
+-- 1. Allow the user to see and access objects inside the schema
+GRANT USAGE ON SCHEMA custom TO mcp_reader;
 
-ALTER DEFAULT PRIVILEGES IN SCHEMA cron
-GRANT SELECT ON TABLES TO mcp_reader;
+-- 2. Grant execute privileges on all existing functions & procedures
+GRANT EXECUTE ON ALL ROUTINES IN SCHEMA custom TO mcp_reader;
 
-
+-- 3. Automatically grant execute privileges on functions created in the future
+ALTER DEFAULT PRIVILEGES IN SCHEMA custom 
+GRANT EXECUTE ON ROUTINES TO mcp_reader;
 
 -- 以 postgres/admin 身份執行
 CREATE VIEW public.job_run_details

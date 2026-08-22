@@ -7,7 +7,7 @@ docker compose up
 
 # 安裝 python 環境
 
-```
+```bash
 python3 -m pip install virtualenv
 python3 -m virtualenv .venv
 source .venv/bin/activate
@@ -16,7 +16,7 @@ pip install -r requirements.txt
 
 # 建立 poc 資料流
 
-```
+```python
 from pipeline import Pipeline
 p = Pipeline()
 p.create_views()
@@ -24,14 +24,14 @@ p.create_views()
 
 # 啟動資料抓取 API
 
-```
+```bash
 source .venv/bin/activate
 uvicorn app.main:app --host 0.0.0.0 --port 5002
 ```
 
 # 實測 pop 實體資料流 爬取速度 
 
-```
+```python
 from pipeline import Pipeline
 p = Pipeline()
 p.create_mat_views()

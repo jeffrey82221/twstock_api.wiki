@@ -45,3 +45,10 @@ from pipeline import Pipeline
 p = Pipeline()
 p.setup_schedules()
 ```
+
+# (Optional) 建立 MCP 
+
+```
+export DATABASE_URL='postgresql://mcp_reader:password@MCP@localhost:5432/app_db'
+python server.py
+```

@@ -29,11 +29,19 @@ source .venv/bin/activate
 uvicorn app.main:app --host 0.0.0.0 --port 5002
 ```
 
-# 建立 pop 實體資料流 MVs 
+# 實測 pop 實體資料流 爬取速度 
 
 ```
 from pipeline import Pipeline
 p = Pipeline()
 p.create_mat_views()
 p.probe_all_throughput()
+```
+
+# 建立爬去 Cronjobs
+
+```python
+from pipeline import Pipeline
+p = Pipeline()
+p.setup_schedules()
 ```

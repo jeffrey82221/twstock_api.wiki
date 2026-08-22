@@ -51,4 +51,8 @@ p.setup_schedules()
 ```
 export DATABASE_URL='postgresql://mcp_reader:password@MCP@localhost:5432/app_db'
 python server.py
+ngrok http 8000
 ```
+
+
+# 

@@ -5,9 +5,35 @@ cd db_start
 docker compose up
 ```
 
-# 安裝 
+# 安裝 python 環境
+
+```
+python3 -m pip install virtualenv
+python3 -m virtualenv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
 # 建立 poc 資料流
 
+```
+from pipeline import Pipeline
+p = Pipeline()
+p.create_views()
+```
 
-# 
+# 啟動資料抓取 API
+
+```
+source .venv/bin/activate
+uvicorn app.main:app --host 0.0.0.0 --port 5002
+```
+
+# 建立 pop 實體資料流 MVs 
+
+```
+from pipeline import Pipeline
+p = Pipeline()
+p.create_mat_views()
+p.probe_all_throughput()
+```

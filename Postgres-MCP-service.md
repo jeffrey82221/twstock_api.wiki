@@ -3,13 +3,13 @@
 
 ## Env Setup 
 ```
-source .venv/bin/activate
+source .uv/bin/activate
 ```
 
 ## Run MCP server python file 
 
 ```python
-python server.py
+uv run fastmcp run server.py --transport streamable-http
 ```
 
 
@@ -38,6 +38,6 @@ brew install node
 ## Run Dev Mode MCP
 
 ```
-FASTMCP_LOG_LEVEL=DEBUG fastmcp dev server.py
+uv run fastmcp dev server.py --transport streamable-http
 ```
 

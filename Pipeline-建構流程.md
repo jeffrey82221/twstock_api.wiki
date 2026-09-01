@@ -55,5 +55,5 @@ ngrok http 8000
 
 # (Optional) 試連 MCP from perplexity
 
-URL: https://<ngrok-id>.ngrok-free.app/sse
-Protocol: SSE
+URL: https://<ngrok-id>.ngrok-free.app/mcp
+Protocol: Streamable HTTP 
